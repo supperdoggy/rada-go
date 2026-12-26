@@ -44,5 +44,5 @@ func (lawProjectV1Selectors) RelatedNumberLink() string       { return "td:nth-c
 func (lawProjectV1Selectors) RelatedRegistrationDate() string { return "td:nth-child(2)" }
 func (lawProjectV1Selectors) RelatedTitle() string            { return "td:nth-child(3)" }
 func (lawProjectV1Selectors) LinkURLAttr() string             { return "href" }
-func (lawProjectV1Selectors) ChronologyEmbed() string         { return "#nav-tab5 embed" }
-func (lawProjectV1Selectors) VotingResultsEmbed() string      { return "#nav-tab6 embed" }
+func (lawProjectV1Selectors) ChronologyEmbed() string         { return "#nav-tab5 embed, #nav-tab5 iframe" }
+func (lawProjectV1Selectors) VotingResultsEmbed() string      { return "#nav-tab6 embed, #nav-tab6 iframe" }

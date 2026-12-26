@@ -365,6 +365,9 @@ func splitTitleAndDate(text string) (string, string) {
 }
 
 func normalizeSummaryLabel(label string) string {
+	// Recent cards use the revised spelling, while archived pages use the older labels.
+	label = strings.ReplaceAll(label, "законопроєкту", "законопроекту")
+	label = strings.ReplaceAll(label, "дата акта", "дата акту")
 	label = strings.TrimSpace(strings.TrimSuffix(label, ":"))
 	return normalizeWhitespace(label)
 }
