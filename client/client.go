@@ -130,7 +130,8 @@ func (c *Client) Get(projectID string) (LawProjectDetails, error) {
 	return c.GetContext(context.Background(), projectID)
 }
 
-func (c *Client) GetContext(ctx context.Context, projectID string) (LawProjectDetails, error) {
+// GetCardContext reads only the register card, without a request to the separate voting site.
+func (c *Client) GetCardContext(ctx context.Context, projectID string) (LawProjectDetails, error) {
 	targetURL := c.lawProjectURL(projectID)
 	body, err := c.fetch(ctx, targetURL)
 	if err != nil {
@@ -143,6 +144,14 @@ func (c *Client) GetContext(ctx context.Context, projectID string) (LawProjectDe
 	}
 
 	resp.SourceURL = targetURL
+	return resp, nil
+}
+
+func (c *Client) GetContext(ctx context.Context, projectID string) (LawProjectDetails, error) {
+	resp, err := c.GetCardContext(ctx, projectID)
+	if err != nil {
+		return LawProjectDetails{}, err
+	}
 	if resp.VotingResults != nil && resp.VotingResults.URL != "" {
 		summary, err := c.fetchVotingResultsSummary(ctx, resp.VotingResults.URL)
 		if err == nil && len(summary) > 0 {

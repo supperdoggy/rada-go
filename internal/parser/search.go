@@ -62,7 +62,7 @@ func (p *SearchHTMLParser) Parse(ctx context.Context, rawHTML []byte) (schema.Se
 			ID:                 deriveCardID(resultURL),
 			RegistrationNumber: cleanSelectionText(linkSel),
 			Title:              cleanText(rowSel, p.selectors.Title()),
-			Status:             "",
+			Status:             cleanText(rowSel, "td:nth-child(7)"),
 			RegistrationDate:   cleanText(rowSel, p.selectors.RegistrationDate()),
 			InitiativeSubject:  initiativeSubject,
 			Subject:            initiativeSubject,

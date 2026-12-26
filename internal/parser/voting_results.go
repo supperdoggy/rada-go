@@ -29,6 +29,17 @@ func (p *VotingResultsHTMLParser) Parse(ctx context.Context, rawHTML []byte) ([]
 		return nil, err
 	}
 
+	// New voting frames list many procedural votes and amendments. Only a
+	// vote explicitly marked as a whole-bill decision can supply this summary.
+	events := doc.Find(".event.vote")
+	if events.Length() > 0 {
+		final := events.FilterFunction(func(_ int, event *goquery.Selection) bool {
+			stage := strings.ToLower(normalizeWhitespace(event.Find(".full b").Text()))
+			return strings.Contains(stage, "в цілому") || strings.Contains(stage, "у цілому")
+		}).Last()
+		return parseVoteSummaryFromText(normalizeWhitespace(final.Find(".polling-points").Text())), nil
+	}
+
 	items := p.parseRows(doc)
 	if len(items) > 0 {
 		return items, nil

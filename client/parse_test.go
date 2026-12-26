@@ -33,6 +33,26 @@ func TestParseLawProjectHTML_Golden(t *testing.T) {
 	assertGoldenJSON(t, got, "law_v1_fixture.golden.json")
 }
 
+func TestParseLawProjectHTML_CurrentCardLabels(t *testing.T) {
+	const html = `<div class="wrap-body">
+		<div class="around-create card-zakonoproektu"><div class="info">
+			<div class="row"><div class="font-weight-bold">Ініціатор(и) законопроєкту:</div><div class="col">Sponsor</div></div>
+			<div class="row"><div class="font-weight-bold">Рубрика законопроєкту:</div><div class="col">Topic</div></div>
+			<div class="row"><div class="font-weight-bold">Текст законопроєкту та супровідні документи:</div><div class="col"><a href="/file">Text</a></div></div>
+			<div class="row"><div class="font-weight-bold">Номер, дата акта:</div><div class="col">126-IX</div></div>
+		</div></div>
+		<div id="nav-tab5"><iframe src="/timeline"></iframe></div>
+		<div id="nav-tab6"><iframe src="/votes"></iframe></div>
+	</div>`
+	got, err := NewClient().ParseLawProjectHTMLString(context.Background(), html)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got.Initiators) == 0 || got.Category == "" || len(got.Documents) == 0 || got.Act == nil || got.ChronologyURL == "" || got.VotingResults == nil {
+		t.Fatalf("incomplete bill evidence: %+v", got)
+	}
+}
+
 func readFixture(t *testing.T, name string) []byte {
 	t.Helper()
 	path := filepath.Join("..", "testdata", name)
